@@ -1,0 +1,17 @@
+{%- if add_generation_prompt is not defined -%}
+{%- set add_generation_prompt = false -%}
+{%- endif -%}
+
+{%- if add_bos_token -%}<|startoftext|>{%- endif -%}
+
+{%- for message in messages -%}
+{{
+'<|im_start|>'
++ message['role'] + '\n'
++ ( '<|image_start|><|mm_image|><|image_end|>' * message['image_count'] )
++ message['content']
++ '<|im_end|>\n'
+}}
+{%- endfor -%}
+
+{%- if add_generation_prompt -%}{{ '<|im_start|>assistant\n' }}{%- endif -%}

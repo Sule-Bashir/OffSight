@@ -1,0 +1,11 @@
+---
+sampler:
+  temperature: 0.5
+  top_p: 1.0
+  min_p: 0.1
+  repetition_penalty: 1.05
+
+modules:
+  model: [model.pte]
+  text_embedder: [text_embedder.pte]
+  image_embedder: [image_embedder.pte]
